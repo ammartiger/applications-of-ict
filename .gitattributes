@@ -1,0 +1,2 @@
+# Keep lab practice files byte-for-byte
+labs/files/* -text

@@ -37,6 +37,7 @@ applications-of-ict/
 ├── course-handout.pdf    Course description, outcomes, weekly plan, grading policy
 ├── lectures/             9 slide decks
 ├── labs/                 Lab manuals and worksheets
+│   └── files/            Practice files for Labs 3, 4 and 8
 ├── assignments/          3 assignments
 ├── quizzes/              3 quizzes (Quiz 2 has two versions)
 ├── LICENSE               CC BY-NC 4.0
@@ -77,17 +78,22 @@ Most labs are designed for a three-hour session. Where there is a worksheet, stu
 |---|---|---|---|
 | 1 | [Manual](labs/lab-01-setup-and-inside-the-machine.pdf) | Inspect your PC with Sysinternals, set up a Kali Linux VM, program the Little Man Computer, build an adder from logic gates | Lecture 1 |
 | 2 | [Manual](labs/lab-02-data-and-encoding.pdf) | Use CyberChef for number systems, Base64, magic bytes, hashing, layered obfuscation and a small capture-the-flag | Lecture 2 |
-| 3 | [Manual](labs/lab-03-disks-partitions-and-boot.pdf) | Explore partitions, read a boot sector in a hex editor, recover a deleted file with Autopsy, check BIOS or UEFI boot | Lecture 3 |
-| 4 | [Manual](labs/lab-04-credential-dumping-and-cracking.pdf) | Crack weak Linux and Windows test hashes, then extract and crack local account hashes from the SAM on your own Windows VM | Lecture 4 |
+| 3 | [Manual](labs/lab-03-disks-partitions-and-boot.pdf) · [Disk image](labs/files/aict_disk.img.gz) | Explore partitions, read a boot sector in a hex editor, recover a deleted file with Autopsy, check BIOS or UEFI boot | Lecture 3 |
+| 4 | [Manual](labs/lab-04-credential-dumping-and-cracking.pdf) · [Hashes](labs/files/ntlm_hashes.txt) · [Zip](labs/files/secret.zip) | Crack weak Linux and Windows test hashes, then extract and crack local account hashes from the SAM on your own Windows VM | Lecture 4 |
 | 5 | [Manual](labs/lab-05-from-blank-page-to-github.pdf) | Build a styled Word report, use VS Code, make commits, push to GitHub, merge a pull request, use `.gitignore` | Lecture 5 |
 | 6 | [Handout](labs/lab-06-web-architecture-handout.pdf) · [Worksheet](labs/lab-06-web-architecture-worksheet.pdf) | Read HTTP in DevTools, edit the DOM, fingerprint a stack, write SQL, try SQL injection and XSS on a legal training site | Lecture 6 |
 | 7 | [Handout](labs/lab-07-your-ai-toolbox-handout.pdf) · [Worksheet](labs/lab-07-your-ai-toolbox-worksheet.pdf) | Compare AI assistants, build a NotebookLM notebook, write strong prompts, generate media, spot fakes, connect an app safely | Lecture 7 |
-| 8 | [Handout](labs/lab-08-a-packets-journey-handout.pdf) · [Worksheet](labs/lab-08-a-packets-journey-worksheet.pdf) | Use `ipconfig`, `ping`, `tracert`, `nslookup` and `curl`, then capture DNS, TCP, HTTP, HTTPS, ARP and DHCP in Wireshark | Lecture 8 |
+| 8 | [Handout](labs/lab-08-a-packets-journey-handout.pdf) · [Worksheet](labs/lab-08-a-packets-journey-worksheet.pdf) · [Sample capture](labs/files/Lab8_sample_capture.pcapng) | Use `ipconfig`, `ping`, `tracert`, `nslookup` and `curl`, then capture DNS, TCP, HTTP, HTTPS, ARP and DHCP in Wireshark | Lecture 8 |
+| 9 | [Workshop plan](labs/lab-09-packet-tracer-basics.pdf) | Install Cisco Packet Tracer, trace a ping through the OSI layers, then build star and partial-mesh networks and test link failures | Lecture 8 |
 | Extra | [Handout](labs/lab-cms-wordpress-on-xampp-handout.pdf) · [Worksheet](labs/lab-cms-wordpress-on-xampp-worksheet.pdf) | Deploy WordPress on a local XAMPP stack and trace a request through all three tiers | Lecture 6 |
 
 > **A note on numbering:** a few documents were written before the final order was settled, so the number printed inside can differ from the file name. For example, the Lab 6 handout is headed "Lab 05", and the Lab 5 manual says "Lab 4" on its cover. Follow the file names and the table above.
 >
 > The Lab 4 manual covers Tasks 1 to 3. Its learning outcomes and submission list also mention an LSASS task and a defence task (Tasks 4 and 5), which are not in this version.
+>
+> Lab 9 is written as a two-hour, teacher-led workshop. Its references to "Assessment 1" and to earlier pre-work are not part of this course.
+
+The practice files are made up for teaching. The names, addresses, password hashes and credentials in them are fictional. `secret.zip` is password-protected on purpose, because cracking it is part of Lab 4.
 
 ## Assignments
 
@@ -118,7 +124,7 @@ Due dates, marks and submission instructions in these documents belong to the Fa
 |---|---|---|---|
 | The machine and its data | 1, 2, 3, 4 | 1, 2, 3, 4 | Assignment 1, Quiz 2 |
 | Building and publishing | 5, 6 | 5, 6, Extra | Assignment 2 (portfolio) |
-| Networks and the cloud | 8, 9 | 8 | Assignment 2 (cloud and DNS), Assignment 3 |
+| Networks and the cloud | 8, 9 | 8, 9 | Assignment 2 (cloud and DNS), Assignment 3 |
 | AI tools | 7 | 7 | Use the prompting and verification habits in every later task |
 
 **For teachers:** each lecture and its lab can be used on their own. Lab manuals state their learning outcomes and tools at the start, so you can fit them into another course.
@@ -135,7 +141,7 @@ Everything is free, or has a free plan that covers the labs.
 | Credentials | John the Ripper, Hashcat, Impacket |
 | Development | Microsoft Word, VS Code, Python, Git, a GitHub account |
 | Web | Chrome or Edge DevTools, BuiltWith or Wappalyzer, a PortSwigger account, XAMPP, WordPress |
-| Networking | Wireshark with Npcap, Windows command-line tools |
+| Networking | Wireshark with Npcap, Cisco Packet Tracer, Windows command-line tools |
 | AI | ChatGPT, Gemini, Claude, NotebookLM, Google Flow |
 
 AI products, prices and free plans change quickly. Lecture 7 and Lab 7 describe them as they were in late 2026.
@@ -170,9 +176,9 @@ Some of this material, especially Lecture 4, Lab 4 and Lab 6, shows how attacks 
 - Mid-semester, end-semester and open-ended lab papers
 - Answer keys and instructor guides
 - Student work, marks or any other student data
-- The practice files some labs refer to: `aict_disk.img.gz` (Lab 3), `ntlm_hashes.txt`, `secret.zip` and the Windows VM (Lab 4), and `Lab8_sample_capture.pcapng` (Lab 8)
+- The Windows virtual machine used in Lab 4. Use your own Windows test VM instead.
 
-Some documents mention the LMS or Google Classroom. Those are only open to enrolled students. Teachers who need the practice files can get in touch using the details below.
+Some documents mention the LMS or Google Classroom. Those are only open to enrolled students. Where a lab tells you to download a practice file from the LMS, use the copy in [labs/files](labs/files) instead.
 
 ## Licence and third-party material
 
